@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Weather</h1>
+      <form id="search-form" class="search">
+        <input id="search-input" type="text" placeholder="Search city (e.g., London)" aria-label="City name" autocomplete="off" />
+        <button id="search-btn" type="submit" aria-label="Search">Search</button>
+        <button id="geo-btn" type="button" aria-label="Use my location">Use my location</button>
+      </form>
+    </header>
+
+    <main class="container">
+      <section id="status" class="status" aria-live="polite"></section>
+
+      <section id="current" class="card current" hidden>
+        <div class="current-top">
+          <div>
+            <h2 id="place-name">—</h2>
+            <p id="updated-at" class="subtle">—</p>
+          </div>
+          <div class="temp-now">
+            <span id="temp-now">—</span>
+            <span class="unit">°C</span>
+          </div>
+        </div>
+        <div class="current-grid">
+          <div class="metric"><span class="label">Feels</span><span id="feels-like">—</span><span class="unit">°C</span></div>
+          <div class="metric"><span class="label">Wind</span><span id="wind-speed">—</span><span class="unit">km/h</span></div>
+          <div class="metric"><span class="label">Humidity</span><span id="humidity">—</span><span class="unit">%</span></div>
+          <div class="metric"><span class="label">Pressure</span><span id="pressure">—</span><span class="unit">hPa</span></div>
+        </div>
+      </section>
+
+      <section class="cards two-col">
+        <article class="card" id="hourly" hidden>
+          <h3>Next 24 hours</h3>
+          <div id="hourly-list" class="scroller"></div>
+        </article>
+        <article class="card" id="daily" hidden>
+          <h3>Next 7 days</h3>
+          <div id="daily-list" class="daily-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer subtle">
+      Data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer noopener">Open‑Meteo</a>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
